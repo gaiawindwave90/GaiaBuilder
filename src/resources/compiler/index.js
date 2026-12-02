@@ -7,7 +7,7 @@ if (!Scratch.extensions.unsandboxed) {
     return
 }
 
-const CapivaraModBuilder = {
+const GaiaBuilder = {
     Broadcasts: new function() {
         this.raw_ = {};
         this.register = (name, blocks) => {
@@ -59,18 +59,18 @@ const CapivaraModBuilder = {
         }
 
         static from(v) {
-            if (v instanceof CapivaraModBuilder.Vector) return v
-            if (v instanceof Array) return new CapivaraModBuilder.Vector(Number(v[0]), Number(v[1]))
-            if (v instanceof Object) return new CapivaraModBuilder.Vector(Number(v.x), Number(v.y))
-            return new CapivaraModBuilder.Vector()
+            if (v instanceof GaiaBuilder.Vector) return v
+            if (v instanceof Array) return new GaiaBuilder.Vector(Number(v[0]), Number(v[1]))
+            if (v instanceof Object) return new GaiaBuilder.Vector(Number(v.x), Number(v.y))
+            return new GaiaBuilder.Vector()
         }
 
         add(v) {
-            return new CapivaraModBuilder.Vector(this.x + v.x, this.y + v.y);
+            return new GaiaBuilder.Vector(this.x + v.x, this.y + v.y);
         }
 
         set(x, y) {
-            return new CapivaraModBuilder.Vector(x ?? this.x, y ?? this.y)
+            return new GaiaBuilder.Vector(x ?? this.x, y ?? this.y)
         }
     },
 
@@ -107,8 +107,8 @@ class Compiler {
 
         const headerCode = [
             `/*`,
-            `   Created with CapivaraModBuilder`,
-            `   https://capivaramod.github.io/capivaramodbuilder`,
+            `   Created with GaiaBuilder`,
+            `   https://gaiawindwave90.github.io/GaiaBuilder`,
             `*/`,
             `(async function (Scratch) {`,
             `const variables = {};`,
@@ -124,7 +124,7 @@ class Compiler {
                 `}`,
                 ``,
                 `let extension = new Extension();`,
-                `// code compiled from CapivaraModBuilder`
+                `// code compiled from GaiaBuilder`
             ]
         }
         const footerCode = [

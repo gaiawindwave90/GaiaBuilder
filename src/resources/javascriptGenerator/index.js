@@ -109,7 +109,7 @@ javascriptGenerator.valueToCode = function(block, name, order = 0) {
             case 'List':
                 return `((value) => Array.isArray(value) ? value : [value])(${code})`
             case 'Vector':
-                return `CapivaraModBuilder.Vector.from(${code})`
+                return `GaiaBuilder.Vector.from(${code})`
         }
     }
     return code

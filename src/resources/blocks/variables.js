@@ -27,7 +27,7 @@ function register() {
         extensions: [`${categoryPrefix}get_extension`]
     }, (block) => {
         const NAME = block.getFieldValue("NAME")
-        const code = `CapivaraModBuilder.Variables.get("${NAME}")`;
+        const code = `GaiaBuilder.Variables.get("${NAME}")`;
         return [code, 0];
     })
 
@@ -52,7 +52,7 @@ function register() {
     }, (block) => {
         const NAME = block.getFieldValue("NAME")
         const INPUT = javascriptGenerator.valueToCode(block, "INPUT") || "null"
-        const code = `CapivaraModBuilder.Variables.set("${NAME}", ${INPUT});`;
+        const code = `GaiaBuilder.Variables.set("${NAME}", ${INPUT});`;
         return `${code}\n`;
     })
 

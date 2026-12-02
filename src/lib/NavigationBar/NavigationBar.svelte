@@ -1,10 +1,10 @@
 <script>
-    import Icon from "$lib/images/icon.png"
+    import Logo from "$lib/images/logo.png"
 </script>
 
 <div class="nav">
     <img
-        src={Icon}
+        src={Logo}
         alt="Logo"
         class="logo-margin"
         style="height: 40px;"
@@ -25,7 +25,7 @@
         align-items: center;
         z-index: 100;
 
-        background: linear-gradient(177.5deg, #9EC05B, #6B8E23);
+        background: linear-gradient(177.5deg, #2D2DD2, #0909A3);
     }
 
     .logo-margin {

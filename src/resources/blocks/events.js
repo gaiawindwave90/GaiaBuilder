@@ -73,7 +73,7 @@ function register() {
         const NAME = javascriptGenerator.valueToCode(block, 'NAME');
         const BLOCKS = javascriptGenerator.statementToCode(block, 'BLOCKS');
         // antes a funcao era EXECUTADA na hora do registro (o `()` no fim) em vez de guardada
-        const code = `CapivaraModBuilder.Broadcasts.register(${NAME}, async (util) => { ${BLOCKS} });`;
+        const code = `GaiaBuilder.Broadcasts.register(${NAME}, async (util) => { ${BLOCKS} });`;
         return `${code}\n`;
     })
 
@@ -94,7 +94,7 @@ function register() {
         colour: categoryColor
     }, (block) => {
         const NAME = javascriptGenerator.valueToCode(block, 'NAME');
-        const code = `CapivaraModBuilder.Broadcasts.execute(${NAME}, ${UTIL});`;
+        const code = `GaiaBuilder.Broadcasts.execute(${NAME}, ${UTIL});`;
         return `${code}\n`;
     })
 
@@ -115,7 +115,7 @@ function register() {
         colour: categoryColor
     }, (block) => {
         const NAME = javascriptGenerator.valueToCode(block, 'NAME');
-        const code = `await CapivaraModBuilder.Broadcasts.execute(${NAME}, ${UTIL});`;
+        const code = `await GaiaBuilder.Broadcasts.execute(${NAME}, ${UTIL});`;
         return `${code}\n`;
     })
 
@@ -186,7 +186,7 @@ function register() {
         const BLOCKS = javascriptGenerator.statementToCode(block, 'BLOCKS');
         // 'targetWasClicked' nao existe no VM; o clique chega via startHats('event_whenthisspriteclicked', null, target).
         // `util.target` passa a ser o ator que foi clicado.
-        const code = `CapivaraModBuilder.Hats.on('event_whenthisspriteclicked', async (clicked) => { if (!clicked || clicked.isStage) return; const util = { target: clicked }; ${BLOCKS} });`;
+        const code = `GaiaBuilder.Hats.on('event_whenthisspriteclicked', async (clicked) => { if (!clicked || clicked.isStage) return; const util = { target: clicked }; ${BLOCKS} });`;
         return `${code}\n`;
     })
 
@@ -215,7 +215,7 @@ function register() {
         const BACKDROP = javascriptGenerator.valueToCode(block, 'BACKDROP');
         const BLOCKS = javascriptGenerator.statementToCode(block, 'BLOCKS');
         // 'EVENT_STAGE_SWITCH_BACKDROP' nao existe no VM; a troca chega via startHats('event_whenbackdropswitchesto', {BACKDROP})
-        const code = `CapivaraModBuilder.Hats.on('event_whenbackdropswitchesto', async (stage, fields) => { if (!fields || String(fields.BACKDROP).toLowerCase() !== String(${BACKDROP}).toLowerCase()) return; const util = { target: Scratch.vm.runtime.getTargetForStage() }; ${BLOCKS} });`;
+        const code = `GaiaBuilder.Hats.on('event_whenbackdropswitchesto', async (stage, fields) => { if (!fields || String(fields.BACKDROP).toLowerCase() !== String(${BACKDROP}).toLowerCase()) return; const util = { target: Scratch.vm.runtime.getTargetForStage() }; ${BLOCKS} });`;
         return `${code}\n`;
     })
 

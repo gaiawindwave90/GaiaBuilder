@@ -151,7 +151,7 @@ function register() {
         const INDEX = javascriptGenerator.valueToCode(block, 'INDEX')
         const INPUT = javascriptGenerator.valueToCode(block, 'INPUT')
         const TEXT = javascriptGenerator.valueToCode(block, 'TEXT')
-        const code = `CapivaraModBuilder.Utils.setList(${INPUT}, ${INDEX}-1, ${TEXT})`;
+        const code = `GaiaBuilder.Utils.setList(${INPUT}, ${INDEX}-1, ${TEXT})`;
         return [`${code}`, 0];
     })
     
@@ -261,16 +261,16 @@ function register() {
         // agora o indice e numerico e o depth e restaurado mesmo com return/erro dentro do loop.
         const code =
        `var ${varlistname} = ${LIST};
-        CapivaraModBuilder.Utils.lists_foreach.depth += 1;
-        var ${vardepthname} = CapivaraModBuilder.Utils.lists_foreach.depth;
+        GaiaBuilder.Utils.lists_foreach.depth += 1;
+        var ${vardepthname} = GaiaBuilder.Utils.lists_foreach.depth;
         try {
             for (var ${varindexname} = 0; ${varindexname} < ${varlistname}.length; ${varindexname}++) {
-                CapivaraModBuilder.Utils.lists_foreach.index[${vardepthname}] = ${varindexname};
-                CapivaraModBuilder.Utils.lists_foreach.value[${vardepthname}] = ${varlistname}[${varindexname}];
+                GaiaBuilder.Utils.lists_foreach.index[${vardepthname}] = ${varindexname};
+                GaiaBuilder.Utils.lists_foreach.value[${vardepthname}] = ${varlistname}[${varindexname}];
                 ${BLOCKS}
             }
         } finally {
-            CapivaraModBuilder.Utils.lists_foreach.depth -= 1;
+            GaiaBuilder.Utils.lists_foreach.depth -= 1;
         }
         `
         return `${code}\n`;
@@ -283,7 +283,7 @@ function register() {
         canDragDuplicate: true,
         colour: categoryColor
     }, (block) => {
-        const code = `CapivaraModBuilder.Utils.lists_foreach.index[CapivaraModBuilder.Utils.lists_foreach.depth]`
+        const code = `GaiaBuilder.Utils.lists_foreach.index[GaiaBuilder.Utils.lists_foreach.depth]`
         return [`${code}`, 0];
     })
     registerBlock(`${categoryPrefix}foreachvalue`, {
@@ -294,7 +294,7 @@ function register() {
         canDragDuplicate: true,
         colour: categoryColor
     }, (block) => {
-        const code = `CapivaraModBuilder.Utils.lists_foreach.value[CapivaraModBuilder.Utils.lists_foreach.depth]`
+        const code = `GaiaBuilder.Utils.lists_foreach.value[GaiaBuilder.Utils.lists_foreach.depth]`
         return [`${code}`, 0];
     })
 

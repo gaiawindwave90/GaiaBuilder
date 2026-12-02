@@ -276,7 +276,7 @@ function register() {
     }, (block) => {
         const NEEDLE = javascriptGenerator.valueToCode(block, 'NEEDLE');
         const HAYSTACK = javascriptGenerator.valueToCode(block, 'HAYSTACK');
-        const code = `CapivaraModBuilder.Utils.countString(${HAYSTACK}, ${NEEDLE})`;
+        const code = `GaiaBuilder.Utils.countString(${HAYSTACK}, ${NEEDLE})`;
         return [`${code}`, 0];
     })
 

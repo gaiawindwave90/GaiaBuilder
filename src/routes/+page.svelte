@@ -248,7 +248,7 @@
 </script>
 
 <head>
-  <title>CapivaraMod Builder</title>
+  <title>GaiaBuilder</title>
 </head>
 
 {#if loading}
