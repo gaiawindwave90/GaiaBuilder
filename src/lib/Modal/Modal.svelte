@@ -63,7 +63,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        background: linear-gradient(177.5deg, #9EC05B, #6B8E23);
+        background: linear-gradient(177.5deg, #2D2DD2, #0909A3);
     }
     
     .title {
